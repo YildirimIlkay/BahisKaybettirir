@@ -1,0 +1,138 @@
+﻿@{
+    var mainBets = (List<BahisKaybettirir.Models.GameResult>)ViewBag.MainBets;
+    var goalBets = (List<BahisKaybettirir.Models.GameResult>)ViewBag.GoalBets;
+    var totalGoals = (List<BahisKaybettirir.Models.GameResult>)ViewBag.TotalGoals;
+    var scoreBets = (List<BahisKaybettirir.Models.GameResult>)ViewBag.ScoreBets;
+}
+
+<div style="display:flex; align-items:center; gap:30px;">
+    <h2>Bahis Yap</h2>
+
+    <h2 >Bakiye: @ViewBag.Balance TL</h2>
+    <div style="display:flex; align-items:center; gap:10px;">
+        <form method="post" action="/Bet/ResetBalance" style="margin-top:15px; margin-bottom:15px;">
+            <button type="submit" style="background:#e74c3c; color:white; padding:8px 14px; border:none; border-radius:5px; cursor:pointer;">
+                Bakiye Sıfırla
+            </button>
+        </form>
+        <form method="post" action="/Bet/Play100Times" style="margin-top:15px; margin-bottom:15px;">
+            <button type="submit" style="background:#e74c3c; color:white; padding:8px 14px; border:none; border-radius:5px; cursor:pointer;">
+                100 Kez Oyna
+            </button>
+        </form>
+    </div>
+</div>
+
+<form method="post" action="/Bet/Play">
+
+    <input type="hidden" id="SelectedResult" name="SelectedResult" />
+    <input type="hidden" id="Odds" name="Odds" />
+
+    <h5 style ="color:white">Maç Sonucu</h5>
+    <div class="bet-container">
+        @foreach (var r in mainBets)
+        {
+            <div class="bet-box " data-name="@r.Name" data-odds="@r.Odds">@r.Name <br /> @r.Odds</div>
+        }
+    </div>
+
+    <!-- 2) ALT-ÜST / KG -->
+    <h5 style="color:white">Gol Bahisleri</h5>
+    <div class="bet-container">
+        @foreach (var r in goalBets)
+        {
+            <div class="bet-box " data-name="@r.Name" data-odds="@r.Odds">@r.Name <br /> @r.Odds</div>
+        }
+    </div>
+
+    <!-- 3) TOPLAM GOL -->
+    <h5 style="color:white">Toplam Gol</h5>
+    <div class="bet-container">
+        @foreach (var r in totalGoals)
+        {
+            <div class="bet-box " data-name="@r.Name" data-odds="@r.Odds">@r.Name <br /> @r.Odds</div>
+        }
+    </div>
+
+    <!-- 4) SKOR BAHİSLERİ -->
+    <h5 style="color:white">Skor Bahisleri</h5>
+    <div class="bet-container">
+        @foreach (var r in scoreBets)
+        {
+            <div class="bet-box " data-name="@r.Name" data-odds="@r.Odds">@r.Name <br /> @r.Odds</div>
+        }
+    </div>
+
+
+    <br />
+
+    <div style="display:flex; align-items:center; gap:10px;">
+        <h5 style="color:white" >Misli:</h5>
+        <input type="number" name="Multiplier" value="10" style="border:1px solid #ccc; border-radius:5px; font-size:16px"  />
+
+        <br /><br />
+
+        <button type="submit" style="background:#388529; color:white;padding:8px 14px; border:3px solid #ccc; border-radius:5px; cursor:pointer; font-weight:bold; font-size:16px;  ">Oynat</button>
+    </div>
+</form>
+
+
+<style>
+    body{
+        background: #0a8a0a;
+    }
+    .bet-container {
+        display: grid;
+        /* grid-template-columns: repeat(auto-fill, minmax(90px, 1fr)); */
+        grid-template-columns: repeat(7, 1fr);
+        gap: 10px;
+        margin-top: 5px;
+        margin-bottom: 5px;
+    }
+
+    .bet-box {
+        border: 1px solid #ccc;
+        border-radius: 7px;
+        padding: 7px;
+        text-align: center;
+        cursor: pointer;
+        background: #f8f8f8;
+        transition: 0.2s;
+        font-size: 14px;
+        font-weight: bold;
+    }
+
+        .bet-box:hover {
+            background: #e1f3e1;
+        }
+
+        .bet-box.selected {
+            background: #90ee90 !important;
+            border-color: #4CAF50;
+        }
+
+    .bet-name {
+        font-weight: bold;
+        margin-bottom: 5px;
+    }
+
+    .bet-odds {
+        color: #444;
+    }
+</style>
+
+<script>
+    const boxes = document.querySelectorAll(".bet-box");
+
+    boxes.forEach(box => {
+        box.addEventListener("click", () => {
+
+            boxes.forEach(b => b.classList.remove("selected"));
+
+            box.classList.add("selected");
+
+            document.getElementById("SelectedResult").value = box.dataset.name;
+            document.getElementById("Odds").value = box.dataset.odds;
+        });
+    });
+</script>

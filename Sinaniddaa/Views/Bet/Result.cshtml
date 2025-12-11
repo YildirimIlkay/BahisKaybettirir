@@ -1,0 +1,24 @@
+﻿@if (ViewBag.Win)
+{
+    <h1 style="color: green;font-size:42px medium; margin-bottom:32px">Kazandın!</h1>
+}
+else
+{
+    <h1 style="color: red;font-size:42px medium;  margin-bottom:32px">Kaybettin Enayi!</h1>
+}
+<h1>Yeni Bakiye: @ViewBag.Balance TL</h1>
+
+<h3>Maç sonucu: @ViewBag.Match.Home - @ViewBag.Match.Away</h3>
+<h3> @ViewBag.Match.ResultName</h3>
+<h3> @ViewBag.Match.GoalResultName</h3>
+<h3> @ViewBag.Match.KGGoalResultName</h3>
+
+
+
+<a class="btn btn-primary" href="/Bet/Index">Tekrar Oyna</a>
+
+<style>
+    body{
+        background: #0a8a0a;
+    }
+</style>
